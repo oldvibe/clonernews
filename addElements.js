@@ -122,7 +122,6 @@ export const addElements = (element) => {
       boll ? "Poll Options" : "Comments/Responses"
     }`;
     toggleButton.className = `toggle-${boll ? "poll-options" : "kids"}`;
-    toggleButton.style.display = "block";
 
     toggleButton.onclick = async () => {
       // Show loading message while fetching the options
@@ -133,9 +132,9 @@ export const addElements = (element) => {
           let pollOptions = await getKidsOrPollOptions(ele);
           pollList.innerHTML = ""; // Clear the loading message
           if (pollOptions.length === 0) {
-            pollList.innerHTML = `<p>No ${
+            pollList.innerHTML = `<p>${
               boll ? "poll options" : "comments"
-            } available.</p>`;
+            } was deleted. </p>`;
           } else {
             pollOptions.forEach((option) => {
               let optionItem = document.createElement(`${boll ? "li" : "p"}`);

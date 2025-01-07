@@ -189,6 +189,10 @@ fieldset a:hover {
   }
 }
 
+p {
+  word-break: break-all;
+}
+
 
 body::after {
   content: "";

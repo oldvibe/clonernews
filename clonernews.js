@@ -65,7 +65,7 @@ const getMaxItem = async () => {
     }
     maxitem = data;
   } catch (error) {
-    console.log("opps error ^_* => ",error);
+    console.log("opps error ^_* => ", error);
   }
 };
 
@@ -73,9 +73,10 @@ const updateAlert = () => {
   const alertMsg = document.createElement("div");
   alertMsg.innerHTML = "new post/posts got added!!! refresh to see it ^_^";
   alertMsg.className = "alert";
+  document.body.append(alertMsg);
   setTimeout(() => {
     alertMsg.remove();
-  }, 5000);
+  }, 8000);
 };
 
 const run = async () => {
