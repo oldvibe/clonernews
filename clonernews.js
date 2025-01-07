@@ -35,12 +35,10 @@ const fetchItems = async () => {
     }
     let res = await Promise.all(promises);
     res.forEach((element) => {
-      console.log(element);
       if (element != undefined) {
         addElements(element);
       }
     });
-    console.log(res);
     start -= needsOrigin;
   }
 
@@ -56,13 +54,19 @@ const fetchItems = async () => {
 };
 
 const getMaxItem = async () => {
-  const res = await fetch("https://hacker-news.firebaseio.com/v0/maxitem.json");
-  const data = await res.json();
-  if (maxitem !== undefined && maxitem !== data) {
-    console.log("new post/posts got added!!! refresh to see it ^_^");
-    updateAlert();
+  try {
+    const res = await fetch(
+      "https://hacker-news.firebaseio.com/v0/maxitem.json"
+    );
+    const data = await res.json();
+    if (maxitem !== undefined && maxitem !== data) {
+      console.log("new post/posts got added!!! refresh to see it ^_* ");
+      updateAlert();
+    }
+    maxitem = data;
+  } catch (error) {
+    console.log("opps error ^_* => ",error);
   }
-  maxitem = data;
 };
 
 const updateAlert = () => {
