@@ -26,14 +26,21 @@ const fetchItems = async () => {
               contents.type !== "pollopt"
             ) {
               needs--;
-              addElements(contents);
+              // addElements(contents);
+              return contents;
             }
           })
           .catch((error) => console.error(`Failed to fetch item ${i}:`, error))
       );
     }
-    await Promise.all(promises);
-    console.log("here");
+    let res = await Promise.all(promises);
+    res.forEach((element) => {
+      console.log(element);
+      if (element != undefined) {
+        addElements(element);
+      }
+    });
+    console.log(res);
     start -= needsOrigin;
   }
 
@@ -62,7 +69,6 @@ const updateAlert = () => {
   const alertMsg = document.createElement("div");
   alertMsg.innerHTML = "new post/posts got added!!! refresh to see it ^_^";
   alertMsg.className = "alert";
-  document.body.append(alertMsg);
   setTimeout(() => {
     alertMsg.remove();
   }, 5000);
@@ -71,7 +77,7 @@ const updateAlert = () => {
 const run = async () => {
   await getMaxItem();
   start = maxitem;
-  // start = 126809;
+  // start = 994106;
   setInterval(getMaxItem, 5000);
   await fetchItems();
   console.log(start);

@@ -131,22 +131,23 @@ fieldset a:hover {
 .alert {
   position: fixed;
   top: 10px;
-  right: -400px; /* Adjusted for smoother animation */
-  background: linear-gradient(135deg, #7b9eac, #73d48d); /* Subtle gradient */
+  right: -400px;
+  background: linear-gradient(135deg, #bbbbbb, #d47373); /* Subtle gradient */
   width: 350px;
-  height: auto; /* Flexible height for content */
-  padding: 15px 20px; /* Improved padding for content */
-  border-radius: 12px;
+  height: auto; 
+  padding: 15px 20px;
+  border-radius: 5px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Softer shadow */
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.25rem; /* Slightly smaller for better readability */
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  color: #2b2b2b; /* Darker text for contrast */
+  color: #53525a; /* Darker text for contrast */
   text-align: center;
   opacity: 1;
   z-index: 100;
+  border: 10px solid #baaaff00;
 
   /* Animations */
   animation: slideIn 0.5s forwards, fadeOut 2s 3s forwards;
@@ -175,15 +176,27 @@ fieldset a:hover {
 
 /* Responsive adjustments */
 @media (max-width: 600px) {
-    body>h1{
-        font-size: 25px
-    }
+  body > h1 {
+    font-size: 25px;
+  }
   .alert {
     width: 90%; /* Full-width for smaller screens */
     right: -100%; /* Adjust slide-in distance */
     font-size: 1rem;
   }
-  .parent    {
+  .parent {
     width: 95%;
   }
 }
+
+
+body::after {
+  content: "";
+  width: 40px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 8px solid lightblue;
+  border-right-color: rgb(255, 0, 0);
+  animation: l2 1s infinite linear;
+}
+@keyframes l2 {to{transform: rotate(1turn)}}
