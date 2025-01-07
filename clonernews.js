@@ -8,6 +8,7 @@ const url = (id) => `https://hacker-news.firebaseio.com/v0/item/${id}.json`;
 
 // Function to fetch kids (comments or responses) or poll options
 const getKidsOrPollOptions = async (ids) => {
+  ids.sort((a, b) => a - b);
   let promises = [];
   ids.forEach((id) => {
     promises.push(
@@ -146,7 +147,11 @@ const addElements = (element) => {
               let optionItem = document.createElement(`${boll ? "li" : "p"}`);
               optionItem.innerHTML = `${
                 boll ? "Option" : "<strong>Comment</strong>"
-              }: ${boll ? "<strong>SCORE :" + option.score + " </strong> || TEXT" : ""} ${option.text}`;
+              }: ${
+                boll
+                  ? "<strong>SCORE :" + option.score + " </strong> || TEXT"
+                  : ""
+              } ${option.text}`;
               optionItem.className = `${boll ? "" : "kid-comment"}`;
               pollList.append(optionItem);
             });
